@@ -36,7 +36,15 @@ export function BudgetWidgets({ trip }: Props) {
                 key={budget.id}
                 className={`utility-card ${over ? 'utility-card--over' : ''}`}
               >
-                <h3 className="utility-card__title">{budget.label}</h3>
+                <div className="utility-card__head">
+                  <h3 className="utility-card__title">{budget.label}</h3>
+                  <p
+                    className={`utility-card__pct ${over ? 'utility-card__pct--over' : ''}`}
+                    aria-label={`${Math.round(pct)}% do orçamento consumido`}
+                  >
+                    {Math.round(pct)}%
+                  </p>
+                </div>
                 <div
                   className={`utility-card__row utility-card__row--remain ${remainingUsd < 0 ? 'utility-card__row--over' : ''}`}
                 >
