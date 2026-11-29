@@ -52,6 +52,7 @@ export default function App() {
     resetToSample,
     toggleStop,
     addExpense,
+    updateExpense,
     removeExpense,
   } = useTrip(remoteEnabled)
 
@@ -133,6 +134,7 @@ export default function App() {
             trip={trip}
             defaultDayId={activeDay.id}
             onAdd={addExpense}
+            onUpdate={updateExpense}
             onRemove={removeExpense}
           />
         ) : null}

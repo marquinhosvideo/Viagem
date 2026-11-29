@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
-import type { BudgetId, Trip } from '../types'
+import type { Trip } from '../types'
 import { BUDGET_LABELS, BUDGET_ORDER } from '../types'
 import { DayChips } from '../components/DayChips'
-import { ExpenseForm } from '../components/ExpenseForm'
+import { ExpenseForm, type ExpenseDraft } from '../components/ExpenseForm'
 import { ExpenseList } from '../components/ExpenseList'
 import { ReceiptScanButton } from '../components/ReceiptScanButton'
 import { formatMoneyPair } from '../lib/format'
@@ -14,19 +14,23 @@ import { useFxRates } from '../hooks/useFxRates'
 type Props = {
   trip: Trip
   defaultDayId: string
-  onAdd: (data: {
-    dayId: string
-    budgetId: BudgetId
-    description: string
-    amount: number
-  }) => void | Promise<void>
+  onAdd: (data: ExpenseDraft) => void | Promise<void>
+  onUpdate: (id: string, data: ExpenseDraft) => void | Promise<void>
   onRemove: (id: string) => void
 }
 
-export function ExpensesView({ trip, defaultDayId, onAdd, onRemove }: Props) {
+export function ExpensesView({
+  trip,
+  defaultDayId,
+  onAdd,
+  onUpdate,
+  onRemove,
+}: Props) {
   const { rates } = useFxRates()
   const usdBrlRate = resolveUsdBrlRate(rates)
   const [filterDayId, setFilterDayId] = useState<string>('all')
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [adding, setAdding] = useState(false)
 
   const filtered = useMemo(() => {
     if (filterDayId === 'all') return trip.expenses
@@ -111,7 +115,15 @@ export function ExpensesView({ trip, defaultDayId, onAdd, onRemove }: Props) {
               days={trip.days}
               defaultDayId={defaultDayId}
               currency={trip.currency}
-              onSubmit={onAdd}
+              open={adding}
+              onOpenChange={(open) => {
+                setAdding(open)
+                if (open) setEditingId(null)
+              }}
+              onSubmit={(data) => {
+                void onAdd(data)
+                setAdding(false)
+              }}
             />
             <ReceiptScanButton
               days={trip.days}
@@ -129,6 +141,12 @@ export function ExpensesView({ trip, defaultDayId, onAdd, onRemove }: Props) {
             expenses={filtered}
             days={trip.days}
             currency={trip.currency}
+            editingId={editingId}
+            onEdit={(id) => {
+              setAdding(false)
+              setEditingId(id)
+            }}
+            onUpdate={onUpdate}
             onRemove={onRemove}
           />
         </div>

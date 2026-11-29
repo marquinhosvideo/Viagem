@@ -1,19 +1,31 @@
-import { Trash2 } from 'lucide-react'
+import { Pencil, Trash2 } from 'lucide-react'
 import type { Day, Expense } from '../types'
 import { BUDGET_LABELS } from '../types'
 import { formatShortDate } from '../lib/format'
 import { resolveUsdBrlRate } from '../lib/currency'
 import { useFxRates } from '../hooks/useFxRates'
 import { MoneyPair } from './MoneyPair'
+import { ExpenseForm, type ExpenseDraft } from './ExpenseForm'
 
 type Props = {
   expenses: Expense[]
   days: Day[]
   currency: string
+  editingId: string | null
+  onEdit: (id: string | null) => void
+  onUpdate: (id: string, data: ExpenseDraft) => void | Promise<void>
   onRemove: (id: string) => void
 }
 
-export function ExpenseList({ expenses, days, onRemove }: Props) {
+export function ExpenseList({
+  expenses,
+  days,
+  currency,
+  editingId,
+  onEdit,
+  onUpdate,
+  onRemove,
+}: Props) {
   const { rates } = useFxRates()
   const usdBrlRate = resolveUsdBrlRate(rates)
 
@@ -26,6 +38,24 @@ export function ExpenseList({ expenses, days, onRemove }: Props) {
   return (
     <ul className="expense-list">
       {expenses.map((expense) => {
+        if (editingId === expense.id) {
+          return (
+            <li key={expense.id} className="expense-item expense-item--editing">
+              <ExpenseForm
+                days={days}
+                defaultDayId={expense.dayId}
+                currency={currency}
+                initial={expense}
+                onSubmit={(data) => {
+                  void onUpdate(expense.id, data)
+                  onEdit(null)
+                }}
+                onCancel={() => onEdit(null)}
+              />
+            </li>
+          )
+        }
+
         const entry = dayMap.get(expense.dayId)
         return (
           <li key={expense.id} className="expense-item">
@@ -45,14 +75,26 @@ export function ExpenseList({ expenses, days, onRemove }: Props) {
                 usdBrlRate={usdBrlRate}
               />
             </p>
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label="Remover gasto"
-              onClick={() => onRemove(expense.id)}
-            >
-              <Trash2 size={18} />
-            </button>
+            <div className="expense-item__actions">
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={`Editar ${expense.description}`}
+                title="Editar"
+                onClick={() => onEdit(expense.id)}
+              >
+                <Pencil size={18} aria-hidden />
+              </button>
+              <button
+                type="button"
+                className="icon-btn icon-btn--danger"
+                aria-label={`Remover ${expense.description}`}
+                title="Remover"
+                onClick={() => onRemove(expense.id)}
+              >
+                <Trash2 size={18} aria-hidden />
+              </button>
+            </div>
           </li>
         )
       })}

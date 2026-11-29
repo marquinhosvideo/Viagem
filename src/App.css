@@ -1772,6 +1772,21 @@ html[data-device='mobile'][data-aspect='landscape'] .day-hero__progress-row,
   text-align: right;
 }
 
+.expense-item__actions {
+  display: flex;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.expense-item--editing {
+  display: block;
+  padding: 12px 0 20px;
+}
+
+.expense-item--editing .expense-form {
+  margin: 0;
+}
+
 .money-pair {
   display: inline-flex;
   align-items: baseline;

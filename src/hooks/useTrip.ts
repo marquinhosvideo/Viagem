@@ -237,6 +237,47 @@ export function useTrip(enabled = true) {
     [enabled],
   )
 
+  const updateExpense = useCallback(
+    async (
+      expenseId: string,
+      input: {
+        dayId: string
+        budgetId: BudgetId
+        description: string
+        amount: number
+      },
+    ) => {
+      const current = tripRef.current.expenses.find((expense) => expense.id === expenseId)
+      if (!current) return
+      const updated: Expense = {
+        ...current,
+        dayId: input.dayId,
+        budgetId: input.budgetId,
+        description: input.description.trim(),
+        amount: input.amount,
+      }
+      setTrip((prev) => ({
+        ...prev,
+        expenseAmountUnit: 'usd',
+        expenses: prev.expenses.map((expense) =>
+          expense.id === expenseId ? updated : expense,
+        ),
+      }))
+
+      if (!isSupabaseConfigured || !enabled) return
+      setSyncState('saving')
+      try {
+        await upsertExpense(updated)
+        setSyncState('synced')
+        setSyncError(null)
+      } catch (err) {
+        setSyncState('error')
+        setSyncError(err instanceof Error ? err.message : 'Falha ao atualizar gasto')
+      }
+    },
+    [enabled],
+  )
+
   const removeExpense = useCallback(async (expenseId: string) => {
     setTrip((prev) => ({
       ...prev,
@@ -285,6 +326,7 @@ export function useTrip(enabled = true) {
     /** @deprecated use toggleStop */
     toggleActivity: toggleStop,
     addExpense,
+    updateExpense,
     removeExpense,
   }
 }
