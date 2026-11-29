@@ -12,6 +12,8 @@ import { spentByBudget } from '../lib/budgets'
 import { placeOf, sortStops } from '../lib/places'
 import { BUDGET_LABELS, BUDGET_ORDER } from '../types'
 import { MoneyPair } from '../components/MoneyPair'
+import { resolveUsdBrlRate } from '../lib/currency'
+import { useFxRates } from '../hooks/useFxRates'
 
 type Props = {
   trip: Trip
@@ -20,6 +22,8 @@ type Props = {
 }
 
 export function TodayView({ trip, day, onToggle }: Props) {
+  const { rates } = useFxRates()
+  const usdBrlRate = resolveUsdBrlRate(rates)
   const dayIndex = Math.max(
     0,
     trip.days.findIndex((d) => d.id === day.id),
@@ -42,12 +46,17 @@ export function TodayView({ trip, day, onToggle }: Props) {
         <div className="band__inner">
           <p className="eyebrow">Gasto do dia</p>
           <p className="display-lg">
-            <MoneyPair amountBrl={dayTotal} layout="stack" className="money-pair--hero" />
+            <MoneyPair
+              amountUsd={dayTotal}
+              layout="stack"
+              className="money-pair--hero"
+              usdBrlRate={usdBrlRate}
+            />
           </p>
           <div className="spend-pills">
             {BUDGET_ORDER.filter((id) => byBudget[id] > 0).map((id) => (
               <span key={id} className="hairline-pill">
-                {BUDGET_LABELS[id]} {formatMoneyPair(byBudget[id])}
+                {BUDGET_LABELS[id]} {formatMoneyPair(byBudget[id], usdBrlRate)}
               </span>
             ))}
             {!dayExpenses.length ? (

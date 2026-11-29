@@ -11,7 +11,6 @@ import {
   type Tip,
   type Trip,
 } from '../types'
-import { brlToUsd, usdToBrl } from './currency'
 import { formatShortDate, formatWeekdayShort, parseAmount, uid } from './format'
 import { normalizeBudgetId } from './budgets'
 import {
@@ -302,7 +301,7 @@ function buildExpensesFromRows(
           ]),
         ),
         description,
-        amount: usdToBrl(amountUsd),
+        amount: amountUsd,
         createdAt: new Date().toISOString(),
       } satisfies Expense
     })
@@ -451,6 +450,7 @@ export async function importTripFromFile(
     days,
     expenses,
     tips,
+    expenseAmountUnit: 'usd',
     hotel: resolveHotelFromMeta(meta as Record<string, unknown>, current.hotel),
     budgetLimits: current.budgetLimits ?? {
       marcos: 1600,
@@ -555,7 +555,7 @@ export function buildExportSheets(trip: Trip): Record<string, (string | number)[
       return [
         day ? formatShortDate(day.date) : '',
         expense.description,
-        brlToUsd(expense.amount),
+        expense.amount,
         BUDGET_LABELS[expense.budgetId] ?? expense.budgetId,
       ]
     }),

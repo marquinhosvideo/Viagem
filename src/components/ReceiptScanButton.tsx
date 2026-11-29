@@ -2,9 +2,10 @@ import { useRef, useState } from 'react'
 import { Camera, LoaderCircle, Trash2 } from 'lucide-react'
 import type { BudgetId, Day } from '../types'
 import { BUDGET_LABELS, BUDGET_ORDER } from '../types'
-import { usdToBrl, USD_BRL_RATE } from '../lib/currency'
+import { resolveUsdBrlRate } from '../lib/currency'
 import { formatMoney, formatShortDate } from '../lib/format'
 import { scanReceiptImage, type ReceiptItemDraft } from '../lib/receiptOcr'
+import { useFxRates } from '../hooks/useFxRates'
 import { MoneyPair } from './MoneyPair'
 
 type DraftRow = ReceiptItemDraft & { budgetId: BudgetId; keep: boolean }
@@ -28,6 +29,8 @@ export function ReceiptScanButton({
   defaultDayId,
   onConfirm,
 }: Props) {
+  const { rates } = useFxRates()
+  const usdBrlRate = resolveUsdBrlRate(rates)
   const inputRef = useRef<HTMLInputElement>(null)
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -92,8 +95,8 @@ export function ReceiptScanButton({
           dayId,
           budgetId: r.budgetId,
           description: r.description.trim(),
-          // OCR / edição da nota são em USD → grava em BRL
-          amount: usdToBrl(r.amount),
+          // OCR / edição da nota já vêm em USD
+          amount: r.amount,
         })),
       )
       reset()
@@ -162,8 +165,8 @@ export function ReceiptScanButton({
           </div>
 
           <p className="muted">
-            Valores da nota em US$ · conversão R${' '}
-            {USD_BRL_RATE.toFixed(2).replace('.', ',')}/US$. Confira os itens e a
+            Valores da nota em US$ · câmbio do dia R${' '}
+            {usdBrlRate.toFixed(4).replace('.', ',')}/US$. Confira os itens e a
             classificação antes de lançar.
           </p>
 
@@ -251,7 +254,7 @@ export function ReceiptScanButton({
                 </div>
                 <p className="receipt-row__amount">
                   {row.amount > 0 ? (
-                    <MoneyPair amountBrl={usdToBrl(row.amount)} />
+                    <MoneyPair amountUsd={row.amount} usdBrlRate={usdBrlRate} />
                   ) : (
                     formatMoney(0, 'USD')
                   )}

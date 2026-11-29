@@ -8,7 +8,8 @@ import { ReceiptScanButton } from '../components/ReceiptScanButton'
 import { formatMoneyPair } from '../lib/format'
 import { spentByBudget } from '../lib/budgets'
 import { MoneyPair } from '../components/MoneyPair'
-import { USD_BRL_RATE } from '../lib/currency'
+import { resolveUsdBrlRate } from '../lib/currency'
+import { useFxRates } from '../hooks/useFxRates'
 
 type Props = {
   trip: Trip
@@ -23,6 +24,8 @@ type Props = {
 }
 
 export function ExpensesView({ trip, defaultDayId, onAdd, onRemove }: Props) {
+  const { rates } = useFxRates()
+  const usdBrlRate = resolveUsdBrlRate(rates)
   const [filterDayId, setFilterDayId] = useState<string>('all')
 
   const filtered = useMemo(() => {
@@ -47,13 +50,18 @@ export function ExpensesView({ trip, defaultDayId, onAdd, onRemove }: Props) {
         <div className="band__inner">
           <p className="eyebrow eyebrow--on-dark">Gastos</p>
           <p className="display-hero">
-            <MoneyPair amountBrl={tripTotal} layout="stack" className="money-pair--hero" />
+            <MoneyPair
+              amountUsd={tripTotal}
+              layout="stack"
+              className="money-pair--hero"
+              usdBrlRate={usdBrlRate}
+            />
           </p>
           <p className="lede lede--on-dark">
-            Total da viagem · US$ 1 = R${' '}
-            {USD_BRL_RATE.toFixed(2).replace('.', ',')}.
+            Total da viagem · câmbio do dia R${' '}
+            {usdBrlRate.toFixed(4).replace('.', ',')}/US$.
             {filterDayId !== 'all'
-              ? ` Filtro: ${formatMoneyPair(filterTotal)}.`
+              ? ` Filtro: ${formatMoneyPair(filterTotal, usdBrlRate)}.`
               : ''}
           </p>
         </div>
@@ -71,6 +79,7 @@ export function ExpensesView({ trip, defaultDayId, onAdd, onRemove }: Props) {
               trip.expenses
                 .filter((e) => e.dayId === day.id)
                 .reduce((s, e) => s + e.amount, 0),
+              usdBrlRate,
             )
           }
         />
@@ -84,7 +93,7 @@ export function ExpensesView({ trip, defaultDayId, onAdd, onRemove }: Props) {
                 <div key={id} className="cat-bar">
                   <div className="cat-bar__labels">
                     <span>{BUDGET_LABELS[id]}</span>
-                    <span>{formatMoneyPair(amount)}</span>
+                    <span>{formatMoneyPair(amount, usdBrlRate)}</span>
                   </div>
                   <div className="cat-bar__track">
                     <div

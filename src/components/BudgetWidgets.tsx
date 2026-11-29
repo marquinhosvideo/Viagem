@@ -22,17 +22,16 @@ export function BudgetWidgets({ trip }: Props) {
         <div className="budget-widgets__head">
           <h2 className="section-title">Orçamentos.</h2>
           <p className="section-sub">
-            {formatMoneyPair(tripTotal, usdBrlRate)} gastos · tetos em US$, R$ pelo
-            câmbio do dia
+            {formatMoneyPair(tripTotal, usdBrlRate)} gastos · câmbio do dia
           </p>
         </div>
         <div className="budget-widgets__grid">
           {budgets.map((budget) => {
-            const value = spent[budget.id] ?? 0
+            const valueUsd = spent[budget.id] ?? 0
             const limitUsd = budget.limit
             const limitBrl = usdToBrl(limitUsd, usdBrlRate)
-            const pct = budgetPercent(value, limitBrl)
-            const over = value > limitBrl
+            const pct = budgetPercent(valueUsd, limitUsd)
+            const over = valueUsd > limitUsd
             return (
               <article
                 key={budget.id}
@@ -42,7 +41,7 @@ export function BudgetWidgets({ trip }: Props) {
                 <h3 className="utility-card__title">{budget.label}</h3>
                 <p className="utility-card__price">
                   <MoneyPair
-                    amountBrl={value}
+                    amountUsd={valueUsd}
                     layout="stack"
                     usdBrlRate={usdBrlRate}
                   />

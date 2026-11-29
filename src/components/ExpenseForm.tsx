@@ -2,8 +2,9 @@ import { useState, type FormEvent } from 'react'
 import type { BudgetId, Day } from '../types'
 import { BUDGET_LABELS, BUDGET_ORDER } from '../types'
 import { stripEmoji } from '../lib/display'
-import { usdToBrl, USD_BRL_RATE } from '../lib/currency'
+import { resolveUsdBrlRate, usdToBrl } from '../lib/currency'
 import { formatMoney, formatShortDate, parseAmount } from '../lib/format'
+import { useFxRates } from '../hooks/useFxRates'
 
 type Props = {
   days: Day[]
@@ -18,6 +19,8 @@ type Props = {
 }
 
 export function ExpenseForm({ days, defaultDayId, onSubmit }: Props) {
+  const { rates } = useFxRates()
+  const usdBrlRate = resolveUsdBrlRate(rates)
   const [dayId, setDayId] = useState(defaultDayId)
   const [budgetId, setBudgetId] = useState<BudgetId>('marcos')
   const [description, setDescription] = useState('')
@@ -28,15 +31,15 @@ export function ExpenseForm({ days, defaultDayId, onSubmit }: Props) {
     e.preventDefault()
     const usd = parseAmount(amount)
     const cleanDescription = description.trim()
-    if (!cleanDescription || usd <= 0 || usdToBrl(usd) > 1_000_000) return
-    onSubmit({ dayId, budgetId, description: cleanDescription, amount: usdToBrl(usd) })
+    if (!cleanDescription || usd <= 0 || usd > 1_000_000) return
+    onSubmit({ dayId, budgetId, description: cleanDescription, amount: usd })
     setDescription('')
     setAmount('')
     setOpen(false)
   }
 
   const usdPreview = parseAmount(amount)
-  const brlPreview = usdPreview > 0 ? usdToBrl(usdPreview) : 0
+  const brlPreview = usdPreview > 0 ? usdToBrl(usdPreview, usdBrlRate) : 0
 
   if (!open) {
     return (
@@ -100,7 +103,8 @@ export function ExpenseForm({ days, defaultDayId, onSubmit }: Props) {
           required
         />
         <p className="field__hint">
-          Convertido a R$ {USD_BRL_RATE.toFixed(2).replace('.', ',')}/US$
+          Câmbio do dia R${' '}
+          {usdBrlRate.toFixed(4).replace('.', ',')}/US$
           {brlPreview > 0 ? ` → ${formatMoney(brlPreview, 'BRL')}` : ''}
         </p>
       </div>

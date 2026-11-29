@@ -1,6 +1,6 @@
 import { format, parseISO, isValid } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
-import { brlToUsd } from './currency'
+import { usdToBrl } from './currency'
 
 export function formatMoney(amount: number, currency = 'BRL'): string {
   return new Intl.NumberFormat('pt-BR', {
@@ -9,9 +9,9 @@ export function formatMoney(amount: number, currency = 'BRL'): string {
   }).format(amount)
 }
 
-/** Valor canônico em BRL + equivalente em USD. */
-export function formatMoneyPair(amountBrl: number, usdBrlRate?: number): string {
-  return `${formatMoney(amountBrl, 'BRL')} · ${formatMoney(brlToUsd(amountBrl, usdBrlRate), 'USD')}`
+/** Valor canônico em USD + equivalente em BRL (câmbio do dia). */
+export function formatMoneyPair(amountUsd: number, usdBrlRate?: number): string {
+  return `${formatMoney(usdToBrl(amountUsd, usdBrlRate), 'BRL')} · ${formatMoney(amountUsd, 'USD')}`
 }
 
 export function formatDayLabel(dateIso: string): string {

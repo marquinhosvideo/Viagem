@@ -2,10 +2,12 @@ import type { Expense, Trip } from '../types'
 import { sampleTrip } from '../data/sampleTrip'
 import { ensureCurrentHotel } from './dayMap'
 import { migrateBudgetLimits, normalizeBudgetId } from './budgets'
+import { migrateExpensesToUsd } from './expenses'
 import { normalizeTips } from './tips'
 
-const STORAGE_KEY = 'roteiro-orlando-2026-v4-paradas'
+const STORAGE_KEY = 'roteiro-orlando-2026-v5-expenses-usd'
 const LEGACY_KEYS = [
+  'roteiro-orlando-2026-v4-paradas',
   'roteiro-orlando-2026-v3-budgets',
   'roteiro-orlando-2026-v2',
 ]
@@ -17,8 +19,24 @@ export function loadTrip(): Trip {
       const parsed = JSON.parse(raw) as Trip
       if (isNewTripShape(parsed)) return withBudgets(parsed)
     }
-    // Modelo antigo (manhã/tarde/noite + " | ") — descarta e usa a planilha revisada.
-    for (const key of LEGACY_KEYS) localStorage.removeItem(key)
+
+    for (const key of LEGACY_KEYS) {
+      const legacyRaw = localStorage.getItem(key)
+      if (!legacyRaw) continue
+      try {
+        const parsed = JSON.parse(legacyRaw) as Trip
+        if (isNewTripShape(parsed)) {
+          const migrated = withBudgets(parsed)
+          saveTrip(migrated)
+          localStorage.removeItem(key)
+          return migrated
+        }
+      } catch {
+        /* tenta a próxima chave */
+      }
+      localStorage.removeItem(key)
+    }
+
     return withBudgets(structuredClone(sampleTrip))
   } catch {
     return withBudgets(structuredClone(sampleTrip))
@@ -48,7 +66,7 @@ function isNewTripShape(value: unknown): value is Trip {
 
 function withBudgets(trip: Trip): Trip {
   const repaired = ensureCurrentHotel(trip)
-  return {
+  const withMeta: Trip = {
     ...repaired,
     currency: 'BRL',
     places: repaired.places ?? [],
@@ -56,6 +74,7 @@ function withBudgets(trip: Trip): Trip {
     budgetLimits: migrateBudgetLimits(repaired.budgetLimits),
     expenses: (repaired.expenses ?? []).map(migrateExpense).filter(Boolean) as Expense[],
   }
+  return migrateExpensesToUsd(withMeta)
 }
 
 function migrateExpense(raw: Expense | Record<string, unknown>): Expense | null {

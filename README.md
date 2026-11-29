@@ -39,7 +39,7 @@ Tetos canônicos em **US$** (Marcos 1.600 · Alimentação 1.700 · Outros 500).
 
 ### Moeda
 
-Notas e lançamentos entram em **US$** e são convertidos para **R$** com taxa fixa **R$ 5,15** no lançamento. Nos orçamentos, o teto em reais acompanha o câmbio do dia.
+Gastos são gravados em **US$** (valor digitado). O equivalente em **R$** na interface usa o **câmbio do dia** (PTAX comercial → Wise → 5,15) tanto no lançamento quanto na home/orçamentos.
 
 ## Scripts
 

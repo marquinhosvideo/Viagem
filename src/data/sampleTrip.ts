@@ -8,4 +8,6 @@ const raw = orlandoTrip as unknown as Trip
 export const sampleTrip: Trip = {
   ...raw,
   tips: normalizeTips(raw.tips),
+  expenseAmountUnit: 'usd',
+  expenses: raw.expenses ?? [],
 }

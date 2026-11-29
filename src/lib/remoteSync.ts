@@ -3,15 +3,16 @@ import { ensureCurrentHotel } from './dayMap'
 import { normalizeBudgetId } from './budgets'
 import { supabase } from './supabase'
 import { migrateBudgetLimits } from './budgets'
+import { migrateExpensesToUsd } from './expenses'
 import { normalizeTips } from './tips'
 
 function repairTrip(trip: Trip): Trip {
   const repaired = ensureCurrentHotel(trip)
-  return {
+  return migrateExpensesToUsd({
     ...repaired,
     tips: normalizeTips(repaired.tips),
     budgetLimits: migrateBudgetLimits(repaired.budgetLimits),
-  }
+  })
 }
 
 type CheckRow = {
@@ -146,7 +147,12 @@ export function applyRemoteToTrip(
   checks: Record<string, boolean>,
   expenses: Expense[],
 ): Trip {
-  const repaired = repairTrip(trip)
+  // A tabela `expenses` é a fonte dos gastos; se ainda estava em BRL,
+  // migrateExpensesToUsd (via repairTrip) converte junto com o flag.
+  const repaired = repairTrip({
+    ...trip,
+    expenses: expenses.length ? expenses : trip.expenses,
+  })
   return {
     ...repaired,
     days: repaired.days.map((day) => ({
@@ -156,7 +162,6 @@ export function applyRemoteToTrip(
         done: checks[stop.id] ?? stop.done,
       })),
     })),
-    expenses,
   }
 }
 

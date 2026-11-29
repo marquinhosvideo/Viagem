@@ -4,6 +4,8 @@ import { ensureCurrentHotel } from '../lib/dayMap'
 import { loadTrip, resetTrip, saveTrip } from '../lib/storage'
 import { uid } from '../lib/format'
 import { isSupabaseConfigured } from '../lib/supabase'
+import { migrateBudgetLimits } from '../lib/budgets'
+import { migrateExpensesToUsd } from '../lib/expenses'
 import { normalizeTips } from '../lib/tips'
 import {
   applyRemoteToTrip,
@@ -44,10 +46,18 @@ export function useTrip(enabled = true) {
       try {
         const remote = await fetchRemoteState()
         if (cancelled) return
-        setTrip((prev) => {
-          const base = remote.tripDocument ?? prev
-          return applyRemoteToTrip(base, remote.checks, remote.expenses)
-        })
+        const base = remote.tripDocument ?? tripRef.current
+        const neededExpenseMigration = base.expenseAmountUnit !== 'usd'
+        const next = applyRemoteToTrip(base, remote.checks, remote.expenses)
+        setTrip(next)
+        if (neededExpenseMigration) {
+          // Regrava gastos já convertidos para USD na tabela remota.
+          await upsertTripDocument(next)
+          for (const expense of next.expenses) {
+            await upsertExpense(expense)
+          }
+        }
+        if (cancelled) return
         setSyncState('synced')
         setSyncError(null)
       } catch (err) {
@@ -60,10 +70,11 @@ export function useTrip(enabled = true) {
     const unsubscribe = subscribeRemote((change) => {
       setTrip((prev) => {
         if (change.type === 'trip_document') {
-          const incoming = {
+          const incoming = migrateExpensesToUsd({
             ...ensureCurrentHotel(change.trip),
             tips: normalizeTips(change.trip.tips),
-          }
+            budgetLimits: migrateBudgetLimits(change.trip.budgetLimits),
+          })
           return {
             ...incoming,
             expenses: incoming.expenses?.length ? incoming.expenses : prev.expenses,
@@ -208,6 +219,7 @@ export function useTrip(enabled = true) {
       }
       setTrip((prev) => ({
         ...prev,
+        expenseAmountUnit: 'usd',
         expenses: [expense, ...prev.expenses],
       }))
 

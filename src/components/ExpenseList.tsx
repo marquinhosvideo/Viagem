@@ -2,6 +2,8 @@ import { Trash2 } from 'lucide-react'
 import type { Day, Expense } from '../types'
 import { BUDGET_LABELS } from '../types'
 import { formatShortDate } from '../lib/format'
+import { resolveUsdBrlRate } from '../lib/currency'
+import { useFxRates } from '../hooks/useFxRates'
 import { MoneyPair } from './MoneyPair'
 
 type Props = {
@@ -12,6 +14,9 @@ type Props = {
 }
 
 export function ExpenseList({ expenses, days, onRemove }: Props) {
+  const { rates } = useFxRates()
+  const usdBrlRate = resolveUsdBrlRate(rates)
+
   if (!expenses.length) {
     return <p className="empty-hint">Nenhum gasto neste filtro.</p>
   }
@@ -34,7 +39,11 @@ export function ExpenseList({ expenses, days, onRemove }: Props) {
               </p>
             </div>
             <p className="expense-item__amount">
-              <MoneyPair amountBrl={expense.amount} layout="stack" />
+              <MoneyPair
+                amountUsd={expense.amount}
+                layout="stack"
+                usdBrlRate={usdBrlRate}
+              />
             </p>
             <button
               type="button"

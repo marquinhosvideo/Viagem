@@ -1,9 +1,9 @@
 import { formatMoney } from '../lib/format'
-import { brlToUsd } from '../lib/currency'
+import { usdToBrl } from '../lib/currency'
 
 type Props = {
-  /** Valor canônico em BRL */
-  amountBrl: number
+  /** Valor canônico em USD */
+  amountUsd: number
   /** Empilha BRL + USD (totais) ou coloca lado a lado (listas) */
   layout?: 'stack' | 'inline'
   className?: string
@@ -12,17 +12,15 @@ type Props = {
 }
 
 export function MoneyPair({
-  amountBrl,
+  amountUsd,
   layout = 'inline',
   className = '',
   usdBrlRate,
 }: Props) {
   return (
     <span className={`money-pair money-pair--${layout} ${className}`.trim()}>
-      <span className="money-pair__brl">{formatMoney(amountBrl, 'BRL')}</span>
-      <span className="money-pair__usd">
-        {formatMoney(brlToUsd(amountBrl, usdBrlRate), 'USD')}
-      </span>
+      <span className="money-pair__brl">{formatMoney(usdToBrl(amountUsd, usdBrlRate), 'BRL')}</span>
+      <span className="money-pair__usd">{formatMoney(amountUsd, 'USD')}</span>
     </span>
   )
 }

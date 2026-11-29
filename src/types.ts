@@ -82,8 +82,8 @@ export type Expense = {
   budgetId: BudgetId
   description: string
   /**
-   * Valor canônico em BRL (convertido do USD digitado / lido da nota
-   * com a taxa fixa em `src/lib/currency.ts`).
+   * Valor canônico em USD (o que foi digitado / lido da nota).
+   * O R$ equivalente na UI usa o câmbio do dia.
    */
   amount: number
   createdAt: string
@@ -120,6 +120,11 @@ export type Trip = {
   hotel?: Hotel
   /** Overrides opcionais dos tetos (USD) — senão usa BUDGETS */
   budgetLimits?: Partial<Record<BudgetId, number>>
+  /**
+   * Unidade dos `expenses[].amount`.
+   * Legado sem o campo = BRL (taxa fixa 5,15); após migração = USD.
+   */
+  expenseAmountUnit?: 'brl' | 'usd'
 }
 
 export type TabId =
