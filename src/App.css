@@ -420,16 +420,19 @@ html[data-device='mobile'][data-aspect='landscape'] .day-hero__progress-row,
 
 .budget-widgets__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
   gap: 12px;
   margin-top: 20px;
 }
 
 .utility-card {
-  padding: 18px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 16px 14px 14px;
   border: 1px solid var(--color-hairline);
   border-radius: 18px;
   background: var(--color-canvas);
+  overflow: hidden;
   animation: fade-up 420ms ease-out both;
 }
 
@@ -458,51 +461,69 @@ html[data-device='mobile'][data-aspect='landscape'] .day-hero__progress-row,
   letter-spacing: -0.28px;
 }
 
-.utility-card__remaining,
-.utility-card__spent,
-.utility-card__budget {
+.utility-card__row {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 12px;
+  min-width: 0;
 }
 
-.utility-card__remaining {
+.utility-card__row--remain {
   margin-top: 14px;
+}
+
+.utility-card__value {
+  display: block;
+  max-width: 100%;
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: clamp(18px, 5.2vw, 26px);
   font-weight: 300;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
-.utility-card__remaining span,
-.utility-card__spent span,
-.utility-card__budget span {
+.utility-card__value--spent {
+  font-size: clamp(15px, 4.2vw, 18px);
+  font-weight: 600;
+  letter-spacing: -0.374px;
   font-family: var(--font-text);
-  font-size: 13px;
+}
+
+.utility-card__value--budget {
+  font-size: clamp(14px, 3.8vw, 16px);
+  font-weight: 500;
+  letter-spacing: -0.2px;
+  font-family: var(--font-text);
+  color: var(--color-ink-muted-80);
+}
+
+.utility-card__label {
+  display: block;
+  font-family: var(--font-text);
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.16px;
   color: var(--color-ink-muted-48);
   text-transform: lowercase;
 }
 
-.utility-card__remaining--over {
+.utility-card__row--over .utility-card__value {
   color: var(--color-ink);
 }
 
-.utility-card__spent {
-  margin-top: 10px;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.374px;
-}
-
+.utility-card__remaining,
+.utility-card__spent,
 .utility-card__budget {
-  margin-top: 6px;
-  font-size: 15px;
-  color: var(--color-ink-muted-80);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin: 0;
+  min-width: 0;
 }
 
 .utility-card__price {
@@ -523,7 +544,7 @@ html[data-device='mobile'][data-aspect='landscape'] .day-hero__progress-row,
   border-radius: 999px;
   background: var(--color-divider-soft);
   overflow: hidden;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .utility-card__fill {
@@ -2294,6 +2315,11 @@ html[data-device='mobile'][data-aspect='landscape'] .day-hero__progress-row,
 
   .budget-widgets__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .utility-card {
+    padding: 14px 12px 12px;
   }
 
   .location-card {
@@ -2365,7 +2391,7 @@ body, .app-shell { letter-spacing: 0.16px; }
 .display-lg { font-size: clamp(36px, 10vw, 48px); line-height: 1.05; }
 .section-title { font-size: 30px; }
 .utility-card__title { font-size: 15px; font-family: var(--font-text); font-weight: 500; letter-spacing: 0.16px; }
-.utility-card__remaining { font-family: var(--font-display); font-weight: 300; font-size: 28px; letter-spacing: -0.02em; }
+.utility-card__value { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.02em; }
 .utility-card__price { font-family: var(--font-display); font-weight: 300; font-size: 24px; letter-spacing: -0.02em; }
 .money-pair__brl { font-weight: inherit; }
 

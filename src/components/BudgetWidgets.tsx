@@ -37,20 +37,26 @@ export function BudgetWidgets({ trip }: Props) {
                 className={`utility-card ${over ? 'utility-card--over' : ''}`}
               >
                 <h3 className="utility-card__title">{budget.label}</h3>
-                <p
-                  className={`utility-card__remaining ${remainingUsd < 0 ? 'utility-card__remaining--over' : ''}`}
+                <div
+                  className={`utility-card__row utility-card__row--remain ${remainingUsd < 0 ? 'utility-card__row--over' : ''}`}
                 >
-                  {formatMoney(remainingUsd, 'USD')}
-                  <span>resta</span>
-                </p>
-                <p className="utility-card__spent">
-                  {formatMoney(spentUsd, 'USD')}
-                  <span>gasto</span>
-                </p>
-                <p className="utility-card__budget">
-                  {formatMoney(limitUsd, 'USD')}
-                  <span>orçamento</span>
-                </p>
+                  <span className="utility-card__value">
+                    {formatMoney(remainingUsd, 'USD')}
+                  </span>
+                  <span className="utility-card__label">resta</span>
+                </div>
+                <div className="utility-card__row">
+                  <span className="utility-card__value utility-card__value--spent">
+                    {formatMoney(spentUsd, 'USD')}
+                  </span>
+                  <span className="utility-card__label">gasto</span>
+                </div>
+                <div className="utility-card__row">
+                  <span className="utility-card__value utility-card__value--budget">
+                    {formatMoney(limitUsd, 'USD')}
+                  </span>
+                  <span className="utility-card__label">orçamento</span>
+                </div>
                 <div className="utility-card__track" aria-hidden>
                   <div
                     className="utility-card__fill"
