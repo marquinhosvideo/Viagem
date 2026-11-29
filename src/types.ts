@@ -10,8 +10,8 @@ export type Budget = {
 
 export const BUDGETS: Budget[] = [
   { id: 'marcos', label: 'Marcos', limit: 1600 },
-  { id: 'dielen', label: 'Dielen', limit: 971 },
-  { id: 'helena', label: 'Helena', limit: 971 },
+  { id: 'dielen', label: 'Dielen', limit: 1000 },
+  { id: 'helena', label: 'Helena', limit: 1000 },
   { id: 'alimentacao', label: 'Alimentação', limit: 1700 },
   { id: 'outros', label: 'Outros', limit: 500 },
 ]
@@ -125,6 +125,8 @@ export type Trip = {
    * Legado sem o campo = BRL (taxa fixa 5,15); após migração = USD.
    */
   expenseAmountUnit?: 'brl' | 'usd'
+  /** Correção pontual de gastos ainda em BRL após o flag usd. */
+  expenseRepairV2?: boolean
 }
 
 export type TabId =

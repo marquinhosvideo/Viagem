@@ -47,11 +47,12 @@ export function useTrip(enabled = true) {
         const remote = await fetchRemoteState()
         if (cancelled) return
         const base = remote.tripDocument ?? tripRef.current
-        const neededExpenseMigration = base.expenseAmountUnit !== 'usd'
+        const neededExpenseMigration =
+          base.expenseAmountUnit !== 'usd' || !base.expenseRepairV2
         const next = applyRemoteToTrip(base, remote.checks, remote.expenses)
         setTrip(next)
         if (neededExpenseMigration) {
-          // Regrava gastos já convertidos para USD na tabela remota.
+          // Regrava gastos já convertidos/corrigidos para USD na tabela remota.
           await upsertTripDocument(next)
           for (const expense of next.expenses) {
             await upsertExpense(expense)

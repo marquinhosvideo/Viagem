@@ -452,10 +452,10 @@ export async function importTripFromFile(
     tips,
     expenseAmountUnit: 'usd',
     hotel: resolveHotelFromMeta(meta as Record<string, unknown>, current.hotel),
-    budgetLimits: current.budgetLimits ?? {
+    budgetLimits: {
       marcos: 1600,
-      dielen: 971,
-      helena: 971,
+      dielen: 1000,
+      helena: 1000,
       alimentacao: 1700,
       outros: 500,
     },

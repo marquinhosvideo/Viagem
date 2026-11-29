@@ -451,11 +451,58 @@ html[data-device='mobile'][data-aspect='landscape'] .day-hero__progress-row,
 }
 
 .utility-card__title {
-  margin: 6px 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-size: 21px;
   font-weight: 600;
   letter-spacing: -0.28px;
+}
+
+.utility-card__remaining,
+.utility-card__spent,
+.utility-card__budget {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+
+.utility-card__remaining {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.utility-card__remaining span,
+.utility-card__spent span,
+.utility-card__budget span {
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16px;
+  color: var(--color-ink-muted-48);
+  text-transform: lowercase;
+}
+
+.utility-card__remaining--over {
+  color: var(--color-ink);
+}
+
+.utility-card__spent {
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.374px;
+}
+
+.utility-card__budget {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--color-ink-muted-80);
 }
 
 .utility-card__price {
@@ -2318,6 +2365,7 @@ body, .app-shell { letter-spacing: 0.16px; }
 .display-lg { font-size: clamp(36px, 10vw, 48px); line-height: 1.05; }
 .section-title { font-size: 30px; }
 .utility-card__title { font-size: 15px; font-family: var(--font-text); font-weight: 500; letter-spacing: 0.16px; }
+.utility-card__remaining { font-family: var(--font-display); font-weight: 300; font-size: 28px; letter-spacing: -0.02em; }
 .utility-card__price { font-family: var(--font-display); font-weight: 300; font-size: 24px; letter-spacing: -0.02em; }
 .money-pair__brl { font-weight: inherit; }
 

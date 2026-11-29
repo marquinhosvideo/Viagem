@@ -5,32 +5,16 @@ export const DEFAULT_BUDGET_LIMITS_USD = Object.fromEntries(
   BUDGETS.map((b) => [b.id, b.limit]),
 ) as Record<BudgetId, number>
 
-/** Tetos antigos eram R$ 5.000; a partir desta versão o canônico é USD. */
+/** Normaliza tetos legados e aplica os valores fixos atuais em USD. */
 export function migrateBudgetLimits(
-  limits: Trip['budgetLimits'] | undefined,
+  _limits?: Trip['budgetLimits'],
 ): Record<BudgetId, number> {
-  const legacyBrl =
-    limits &&
-    limits.marcos === 5000 &&
-    limits.dielen === 5000 &&
-    limits.helena === 5000 &&
-    limits.alimentacao === 5000 &&
-    limits.outros === 5000
-
-  if (!limits || legacyBrl) return { ...DEFAULT_BUDGET_LIMITS_USD }
-
-  return {
-    ...DEFAULT_BUDGET_LIMITS_USD,
-    ...limits,
-  }
+  // Orçamentos são fixos no app (não vêm mais de overrides antigos).
+  return { ...DEFAULT_BUDGET_LIMITS_USD }
 }
 
-export function getBudgets(trip: Trip): Budget[] {
-  const limits = migrateBudgetLimits(trip.budgetLimits)
-  return BUDGETS.map((b) => ({
-    ...b,
-    limit: limits[b.id],
-  }))
+export function getBudgets(_trip?: Trip): Budget[] {
+  return BUDGETS.map((b) => ({ ...b }))
 }
 
 export function spentByBudget(expenses: Expense[]): Record<BudgetId, number> {
