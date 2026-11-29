@@ -35,11 +35,11 @@ Passo a passo: **[SYNC.md](./SYNC.md)** (também compara Excel/OneDrive vs Supab
 
 ### Orçamentos (topo)
 
-Teto provisório **R$ 5.000** cada — depois ajustamos os valores reais.
+Tetos canônicos em **US$** (Marcos 1.600 · Alimentação 1.700 · Outros 500). O equivalente em **R$** usa o **câmbio do dia** (PTAX comercial, com fallback Wise / 5,15).
 
 ### Moeda
 
-Notas e lançamentos entram em **US$** e são convertidos para **R$** com taxa fixa **R$ 5,15**. Em toda a interface o valor aparece em reais e, ao lado, o equivalente em dólar.
+Notas e lançamentos entram em **US$** e são convertidos para **R$** com taxa fixa **R$ 5,15** no lançamento. Nos orçamentos, o teto em reais acompanha o câmbio do dia.
 
 ## Scripts
 

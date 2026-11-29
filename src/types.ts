@@ -1,19 +1,19 @@
-/** Orçamentos acompanhados no topo — valores provisórios de R$ 5.000 */
+/** Orçamentos acompanhados no topo — tetos canônicos em USD. */
 export type BudgetId = 'marcos' | 'dielen' | 'helena' | 'alimentacao' | 'outros'
 
 export type Budget = {
   id: BudgetId
   label: string
-  /** Teto em BRL — ajuste depois com os valores reais */
+  /** Teto canônico em USD (o R$ equivalente usa o câmbio do dia). */
   limit: number
 }
 
 export const BUDGETS: Budget[] = [
-  { id: 'marcos', label: 'Marcos', limit: 5000 },
-  { id: 'dielen', label: 'Dielen', limit: 5000 },
-  { id: 'helena', label: 'Helena', limit: 5000 },
-  { id: 'alimentacao', label: 'Alimentação', limit: 5000 },
-  { id: 'outros', label: 'Outros', limit: 5000 },
+  { id: 'marcos', label: 'Marcos', limit: 1600 },
+  { id: 'dielen', label: 'Dielen', limit: 971 },
+  { id: 'helena', label: 'Helena', limit: 971 },
+  { id: 'alimentacao', label: 'Alimentação', limit: 1700 },
+  { id: 'outros', label: 'Outros', limit: 500 },
 ]
 
 export const BUDGET_LABELS: Record<BudgetId, string> = {
@@ -118,7 +118,7 @@ export type Trip = {
   tips?: Tip[]
   /** Ponto de partida dos deslocamentos do dia. */
   hotel?: Hotel
-  /** Overrides opcionais dos tetos (R$) — senão usa BUDGETS */
+  /** Overrides opcionais dos tetos (USD) — senão usa BUDGETS */
   budgetLimits?: Partial<Record<BudgetId, number>>
 }
 

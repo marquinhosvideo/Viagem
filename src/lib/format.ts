@@ -9,9 +9,9 @@ export function formatMoney(amount: number, currency = 'BRL'): string {
   }).format(amount)
 }
 
-/** Valor canônico em BRL + equivalente em USD (taxa fixa). */
-export function formatMoneyPair(amountBrl: number): string {
-  return `${formatMoney(amountBrl, 'BRL')} · ${formatMoney(brlToUsd(amountBrl), 'USD')}`
+/** Valor canônico em BRL + equivalente em USD. */
+export function formatMoneyPair(amountBrl: number, usdBrlRate?: number): string {
+  return `${formatMoney(amountBrl, 'BRL')} · ${formatMoney(brlToUsd(amountBrl, usdBrlRate), 'USD')}`
 }
 
 export function formatDayLabel(dateIso: string): string {

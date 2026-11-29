@@ -1,7 +1,7 @@
 import type { Expense, Trip } from '../types'
 import { sampleTrip } from '../data/sampleTrip'
 import { ensureCurrentHotel } from './dayMap'
-import { normalizeBudgetId } from './budgets'
+import { migrateBudgetLimits, normalizeBudgetId } from './budgets'
 import { normalizeTips } from './tips'
 
 const STORAGE_KEY = 'roteiro-orlando-2026-v4-paradas'
@@ -53,13 +53,7 @@ function withBudgets(trip: Trip): Trip {
     currency: 'BRL',
     places: repaired.places ?? [],
     tips: normalizeTips(repaired.tips),
-    budgetLimits: repaired.budgetLimits ?? {
-      marcos: 5000,
-      dielen: 5000,
-      helena: 5000,
-      alimentacao: 5000,
-      outros: 5000,
-    },
+    budgetLimits: migrateBudgetLimits(repaired.budgetLimits),
     expenses: (repaired.expenses ?? []).map(migrateExpense).filter(Boolean) as Expense[],
   }
 }

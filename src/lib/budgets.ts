@@ -1,10 +1,35 @@
 import type { Budget, BudgetId, Expense, Trip } from '../types'
 import { BUDGETS } from '../types'
 
+export const DEFAULT_BUDGET_LIMITS_USD = Object.fromEntries(
+  BUDGETS.map((b) => [b.id, b.limit]),
+) as Record<BudgetId, number>
+
+/** Tetos antigos eram R$ 5.000; a partir desta versão o canônico é USD. */
+export function migrateBudgetLimits(
+  limits: Trip['budgetLimits'] | undefined,
+): Record<BudgetId, number> {
+  const legacyBrl =
+    limits &&
+    limits.marcos === 5000 &&
+    limits.dielen === 5000 &&
+    limits.helena === 5000 &&
+    limits.alimentacao === 5000 &&
+    limits.outros === 5000
+
+  if (!limits || legacyBrl) return { ...DEFAULT_BUDGET_LIMITS_USD }
+
+  return {
+    ...DEFAULT_BUDGET_LIMITS_USD,
+    ...limits,
+  }
+}
+
 export function getBudgets(trip: Trip): Budget[] {
+  const limits = migrateBudgetLimits(trip.budgetLimits)
   return BUDGETS.map((b) => ({
     ...b,
-    limit: trip.budgetLimits?.[b.id] ?? b.limit,
+    limit: limits[b.id],
   }))
 }
 

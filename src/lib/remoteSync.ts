@@ -2,11 +2,16 @@ import type { BudgetId, Expense, Trip } from '../types'
 import { ensureCurrentHotel } from './dayMap'
 import { normalizeBudgetId } from './budgets'
 import { supabase } from './supabase'
+import { migrateBudgetLimits } from './budgets'
 import { normalizeTips } from './tips'
 
 function repairTrip(trip: Trip): Trip {
   const repaired = ensureCurrentHotel(trip)
-  return { ...repaired, tips: normalizeTips(repaired.tips) }
+  return {
+    ...repaired,
+    tips: normalizeTips(repaired.tips),
+    budgetLimits: migrateBudgetLimits(repaired.budgetLimits),
+  }
 }
 
 type CheckRow = {
