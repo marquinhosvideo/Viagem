@@ -29,6 +29,25 @@ export function spentByBudget(expenses: Expense[]): Record<BudgetId, number> {
   return map
 }
 
+/** Lançamentos de um orçamento, mais recentes primeiro. */
+export function expensesForBudget(
+  expenses: Expense[],
+  budgetId: BudgetId,
+): Expense[] {
+  return expenses
+    .filter(
+      (e) =>
+        normalizeBudgetId(e.budgetId ?? (e as { category?: string }).category) ===
+        budgetId,
+    )
+    .slice()
+    .sort((a, b) => {
+      const byCreated = b.createdAt.localeCompare(a.createdAt)
+      if (byCreated !== 0) return byCreated
+      return b.id.localeCompare(a.id)
+    })
+}
+
 export function budgetPercent(spent: number, limit: number): number {
   if (limit <= 0) return 0
   return Math.min(999, (spent / limit) * 100)
