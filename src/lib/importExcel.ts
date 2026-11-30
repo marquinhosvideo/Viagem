@@ -457,7 +457,7 @@ export async function importTripFromFile(
       dielen: 1000,
       helena: 1000,
       alimentacao: 1700,
-      outros: 500,
+      outros: 300,
     },
   }
 

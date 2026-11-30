@@ -35,7 +35,7 @@ Passo a passo: **[SYNC.md](./SYNC.md)** (também compara Excel/OneDrive vs Supab
 
 ### Orçamentos (topo)
 
-Tetos fixos em **US$**: Marcos 1.600 · Dielen 1.000 · Helena 1.000 · Alimentação 1.700 · Outros 500. Nos cards: resta → gasto → orçamento (sempre em dólar).
+Tetos fixos em **US$**: Marcos 1.600 · Dielen 1.000 · Helena 1.000 · Alimentação 1.700 · Outros 300. Nos cards: resta → gasto → orçamento (sempre em dólar).
 
 ### Moeda
 

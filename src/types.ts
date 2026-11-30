@@ -13,7 +13,7 @@ export const BUDGETS: Budget[] = [
   { id: 'dielen', label: 'Dielen', limit: 1000 },
   { id: 'helena', label: 'Helena', limit: 1000 },
   { id: 'alimentacao', label: 'Alimentação', limit: 1700 },
-  { id: 'outros', label: 'Outros', limit: 500 },
+  { id: 'outros', label: 'Outros', limit: 300 },
 ]
 
 export const BUDGET_LABELS: Record<BudgetId, string> = {
