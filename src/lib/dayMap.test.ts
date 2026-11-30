@@ -66,7 +66,7 @@ function assertMapMatchesFooter(date: string) {
 }
 
 {
-  const outlets = sampleTrip.days.find((day) => day.date === '2026-12-01')
+  const outlets = sampleTrip.days.find((day) => day.date === '2026-11-30')
   assert.ok(outlets)
   const stops = buildDayMapStops(sampleTrip, outlets)
   // Não colapsar lojas do mesmo prédio — uma parada = um ponto
@@ -96,14 +96,14 @@ function assertMapMatchesFooter(date: string) {
 }
 
 {
-  const outlets = sampleTrip.days.find((day) => day.date === '2026-12-01')
+  const outlets = sampleTrip.days.find((day) => day.date === '2026-11-30')
   assert.ok(outlets)
   const stops = buildDayMapStops(sampleTrip, outlets)
   const resolved = stops.flatMap((stop) => {
     const point = coordsForStop(stop)
     return point ? [{ id: stop.id, point }] : []
   })
-  assert.ok(resolved.length >= 6, 'most Dec 1 stops should resolve coords')
+  assert.ok(resolved.length >= 6, 'most Nov 30 outlet stops should resolve coords')
   const spread = spreadOverlappingCoords(resolved)
   const unique = new Set(
     Object.values(spread).map((point) => `${point.lat.toFixed(6)},${point.lng.toFixed(6)}`),
@@ -113,13 +113,13 @@ function assertMapMatchesFooter(date: string) {
 }
 
 {
-  const outlets = sampleTrip.days.find((day) => day.date === '2026-12-01')
+  const outlets = sampleTrip.days.find((day) => day.date === '2026-11-30')
   assert.ok(outlets)
   const route = dayRouteDistance(sampleTrip, outlets)
   assert.equal(route.totalStops, 7)
   assert.equal(route.resolvedStops, 7)
   assert.ok(route.km > 5, `expected meaningful km, got ${route.km}`)
-  assert.ok(route.km < 80, `Dec 1 should stay local, got ${route.km}`)
+  assert.ok(route.km < 80, `Nov 30 outlets should stay local, got ${route.km}`)
   assert.match(formatDayKm(route.km), /km/)
 
   const gig = sampleTrip.days.find((day) => day.date === '2026-11-27')

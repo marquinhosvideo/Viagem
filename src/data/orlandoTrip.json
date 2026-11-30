@@ -488,10 +488,10 @@
       "id": "day-2026-11-30",
       "date": "2026-11-30",
       "weekday": "Seg",
-      "dayType": "Parque",
-      "driveFromHotel": "~25–35 min",
-      "kidNotes": "Soneca no carrinho dentro do parque ou pausa no meio do dia.",
-      "notes": "Cyber Monday — bom dia para compras online com entrega no hotel (confirmar se o hotel recebe encomendas).",
+      "dayType": "Compras (outlets) + Beleza",
+      "driveFromHotel": "International: ~10–15 min | Ross / T.J. Maxx / Five Below / Ulta (I-Drive): ~5–10 min",
+      "kidNotes": "Leve o seu carrinho (o outlet também aluga em 5 pontos). Carter's Clearance é apertada para carrinho. Soneca no hotel (10 min).",
+      "notes": "Horário: seg–sáb 10h–21h, dom 11h–19h. O balcão Simon Guest Services do International fecha ter–qua → pegue os cupons antes, online (Simon / Premium Outlets VIP, grátis). Estacionamento é o ponto fraco: chegar na abertura; valet US$15. Cyber Monday — bom dia para compras online com entrega no hotel (confirmar se o hotel recebe encomendas).",
       "stops": [
         {
           "id": "stop-009",
@@ -506,15 +506,51 @@
           "id": "stop-010",
           "seq": 10,
           "orderInDay": 2,
-          "placeId": "loc-69e4d26fbd",
+          "placeId": "loc-83c4ebfbe6",
           "status": "fixo",
-          "note": "Estacionamento no Transportation & Ticket Center",
+          "note": null,
           "done": false
         },
         {
           "id": "stop-011",
           "seq": 11,
           "orderInDay": 3,
+          "placeId": "loc-8bb1303d6f",
+          "status": "fixo",
+          "note": null,
+          "done": false
+        },
+        {
+          "id": "stop-012",
+          "seq": 12,
+          "orderInDay": 4,
+          "placeId": "loc-87347e6492",
+          "status": "fixo",
+          "note": null,
+          "done": false
+        },
+        {
+          "id": "stop-013",
+          "seq": 13,
+          "orderInDay": 5,
+          "placeId": "loc-bedbadc12f",
+          "status": "fixo",
+          "note": null,
+          "done": false
+        },
+        {
+          "id": "stop-014",
+          "seq": 14,
+          "orderInDay": 6,
+          "placeId": "loc-e73242a115",
+          "status": "fixo",
+          "note": null,
+          "done": false
+        },
+        {
+          "id": "stop-015",
+          "seq": 15,
+          "orderInDay": 7,
           "placeId": "loc-9c4ba7d047",
           "status": "fixo",
           "note": null,
@@ -526,14 +562,14 @@
       "id": "day-2026-12-01",
       "date": "2026-12-01",
       "weekday": "Ter",
-      "dayType": "Compras (outlets) + Beleza",
-      "driveFromHotel": "International: ~10–15 min | Ross / T.J. Maxx / Five Below / Ulta (I-Drive): ~5–10 min",
-      "kidNotes": "Leve o seu carrinho (o outlet também aluga em 5 pontos). Carter's Clearance é apertada para carrinho. Soneca no hotel (10 min).",
-      "notes": "Horário: seg–sáb 10h–21h, dom 11h–19h. O balcão Simon Guest Services do International fecha ter–qua → pegue os cupons antes, online (Simon / Premium Outlets VIP, grátis). Estacionamento é o ponto fraco: chegar na abertura; valet US$15. Terça depois da Cyber Monday tende a ser mais tranquila que o fim de semana.",
+      "dayType": "Parque",
+      "driveFromHotel": "~25–30 min",
+      "kidNotes": "Parque abre/fecha mais cedo; bom para a rotina da criança.",
+      "notes": "Sua planilha sugere Vineland na volta de um parque Disney — com criança cansada não recomendo; Vineland ficou para 11/12.",
       "stops": [
         {
-          "id": "stop-012",
-          "seq": 12,
+          "id": "stop-016",
+          "seq": 16,
           "orderInDay": 1,
           "placeId": "loc-9c4ba7d047",
           "status": "fixo",
@@ -541,46 +577,10 @@
           "done": false
         },
         {
-          "id": "stop-013",
-          "seq": 13,
-          "orderInDay": 2,
-          "placeId": "loc-83c4ebfbe6",
-          "status": "fixo",
-          "note": null,
-          "done": false
-        },
-        {
-          "id": "stop-014",
-          "seq": 14,
-          "orderInDay": 3,
-          "placeId": "loc-8bb1303d6f",
-          "status": "fixo",
-          "note": null,
-          "done": false
-        },
-        {
-          "id": "stop-015",
-          "seq": 15,
-          "orderInDay": 4,
-          "placeId": "loc-87347e6492",
-          "status": "fixo",
-          "note": null,
-          "done": false
-        },
-        {
-          "id": "stop-016",
-          "seq": 16,
-          "orderInDay": 5,
-          "placeId": "loc-bedbadc12f",
-          "status": "fixo",
-          "note": null,
-          "done": false
-        },
-        {
           "id": "stop-017",
           "seq": 17,
-          "orderInDay": 6,
-          "placeId": "loc-e73242a115",
+          "orderInDay": 2,
+          "placeId": "loc-753f762f19",
           "status": "fixo",
           "note": null,
           "done": false
@@ -588,7 +588,7 @@
         {
           "id": "stop-018",
           "seq": 18,
-          "orderInDay": 7,
+          "orderInDay": 3,
           "placeId": "loc-9c4ba7d047",
           "status": "fixo",
           "note": null,
@@ -601,9 +601,9 @@
       "date": "2026-12-02",
       "weekday": "Qua",
       "dayType": "Parque",
-      "driveFromHotel": "~25–30 min",
-      "kidNotes": "Parque abre/fecha mais cedo; bom para a rotina da criança.",
-      "notes": "Sua planilha sugere Vineland na volta de um parque Disney — com criança cansada não recomendo; Vineland ficou para 11/12.",
+      "driveFromHotel": "~25–35 min",
+      "kidNotes": "Soneca no carrinho dentro do parque ou pausa no meio do dia.",
+      "notes": null,
       "stops": [
         {
           "id": "stop-019",
@@ -618,9 +618,9 @@
           "id": "stop-020",
           "seq": 20,
           "orderInDay": 2,
-          "placeId": "loc-753f762f19",
+          "placeId": "loc-69e4d26fbd",
           "status": "fixo",
-          "note": null,
+          "note": "Estacionamento no Transportation & Ticket Center",
           "done": false
         },
         {
@@ -638,10 +638,10 @@
       "id": "day-2026-12-03",
       "date": "2026-12-03",
       "weekday": "Qui",
-      "dayType": "Parque",
-      "driveFromHotel": "~20–30 min",
-      "kidNotes": null,
-      "notes": null,
+      "dayType": "Compras leves + Passeio (ICON Park)",
+      "driveFromHotel": "Ross / Walmart: ~5–10 min | ICON Park: ~5 min",
+      "kidNotes": "The Wheel é uma cabine fechada de ~20 min: se a criança estiver agitada, o carrossel e o playground são o plano B. Confirmar no site do ICON Park a regra/preço de ingresso para criança de 2 anos antes de comprar.",
+      "notes": "Interpretei \"Interpark\" como ICON Park (I-Drive). The Wheel a partir de US$29,99 por adulto (preço de referência; confirmar). Horários do ICON Park não confirmados — ver no site no dia. A Crayola saiu deste dia e virou opcional no sábado (05/12).",
       "stops": [
         {
           "id": "stop-022",
@@ -656,7 +656,7 @@
           "id": "stop-023",
           "seq": 23,
           "orderInDay": 2,
-          "placeId": "loc-2dff2120d3",
+          "placeId": "loc-bff29f76f7",
           "status": "fixo",
           "note": null,
           "done": false
@@ -665,6 +665,24 @@
           "id": "stop-024",
           "seq": 24,
           "orderInDay": 3,
+          "placeId": "loc-45cf668f41",
+          "status": "fixo",
+          "note": null,
+          "done": false
+        },
+        {
+          "id": "stop-025",
+          "seq": 25,
+          "orderInDay": 4,
+          "placeId": "loc-88deea5c00",
+          "status": "fixo",
+          "note": null,
+          "done": false
+        },
+        {
+          "id": "stop-026",
+          "seq": 26,
+          "orderInDay": 5,
           "placeId": "loc-9c4ba7d047",
           "status": "fixo",
           "note": null,
@@ -676,14 +694,14 @@
       "id": "day-2026-12-04",
       "date": "2026-12-04",
       "weekday": "Sex",
-      "dayType": "Compras leves + Passeio (ICON Park)",
-      "driveFromHotel": "Ross / Walmart: ~5–10 min | ICON Park: ~5 min",
-      "kidNotes": "The Wheel é uma cabine fechada de ~20 min: se a criança estiver agitada, o carrossel e o playground são o plano B. Confirmar no site do ICON Park a regra/preço de ingresso para criança de 2 anos antes de comprar.",
-      "notes": "Interpretei \"Interpark\" como ICON Park (I-Drive). The Wheel a partir de US$29,99 por adulto (preço de referência; confirmar). Horários do ICON Park não confirmados — ver no site no dia. A Crayola saiu deste dia e virou opcional no sábado (05/12).",
+      "dayType": "Parque",
+      "driveFromHotel": "~20–30 min",
+      "kidNotes": null,
+      "notes": null,
       "stops": [
         {
-          "id": "stop-025",
-          "seq": 25,
+          "id": "stop-027",
+          "seq": 27,
           "orderInDay": 1,
           "placeId": "loc-9c4ba7d047",
           "status": "fixo",
@@ -691,28 +709,10 @@
           "done": false
         },
         {
-          "id": "stop-026",
-          "seq": 26,
-          "orderInDay": 2,
-          "placeId": "loc-bff29f76f7",
-          "status": "fixo",
-          "note": null,
-          "done": false
-        },
-        {
-          "id": "stop-027",
-          "seq": 27,
-          "orderInDay": 3,
-          "placeId": "loc-45cf668f41",
-          "status": "fixo",
-          "note": null,
-          "done": false
-        },
-        {
           "id": "stop-028",
           "seq": 28,
-          "orderInDay": 4,
-          "placeId": "loc-88deea5c00",
+          "orderInDay": 2,
+          "placeId": "loc-2dff2120d3",
           "status": "fixo",
           "note": null,
           "done": false
@@ -720,7 +720,7 @@
         {
           "id": "stop-029",
           "seq": 29,
-          "orderInDay": 5,
+          "orderInDay": 3,
           "placeId": "loc-9c4ba7d047",
           "status": "fixo",
           "note": null,
@@ -1301,7 +1301,7 @@
     },
     {
       "tema": "Black Friday 2026",
-      "texto": "Ação de Graças 26/11, Black Friday 27/11 (vocês estarão voando), Cyber Monday 30/11 (dia do MK). Evitei lojas lotadas no fim de semana de 28–29/11 (só Walmart na chegada e Disney Springs com compras leves no domingo); o primeiro dia de outlet é terça, 01/12."
+      "texto": "Ação de Graças 26/11, Black Friday 27/11 (vocês estarão voando), Cyber Monday 30/11 (dia de outlets). Evitei lojas lotadas no fim de semana de 28–29/11 (só Walmart na chegada e Disney Springs com compras leves no domingo); o primeiro dia de outlet é segunda, 30/11. Magic Kingdom quarta 02/12, Animal Kingdom terça 01/12, Hollywood Studios sexta 04/12."
     },
     {
       "tema": "Cupons",
