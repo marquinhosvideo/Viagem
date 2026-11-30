@@ -15,7 +15,7 @@ import { dayHeaderNotes, dayPlaces } from './dayMeta'
 }
 
 {
-  const day = sampleTrip.days.find((item) => item.date === '2026-12-01')
+  const day = sampleTrip.days.find((item) => item.date === '2026-11-30')
   assert.ok(day)
   const places = dayPlaces(sampleTrip, day)
   assert.equal(places[0]?.name, 'Hotel')
